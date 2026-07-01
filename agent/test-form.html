@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Scholarship Form — AutoApply AI Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #1a237e; border-bottom: 2px solid #1a237e; padding-bottom: 10px; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-weight: bold; margin-bottom: 4px; color: #333; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
+        select { background: white; }
+        .required::after { content: " *"; color: red; }
+        .section { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .section-title { font-size: 16px; font-weight: bold; color: #1565c0; margin-bottom: 16px; border-bottom: 1px solid #e0e0e0; padding-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>🎓 National Scholarship Portal — Test Form</h1>
+    <p style="color: #666; font-size: 14px;">This is a test form for AutoApply AI demo. No data is submitted anywhere.</p>
+
+    <form id="scholarship-form" onsubmit="event.preventDefault(); alert('Form submitted (test only)');">
+        <div class="section">
+            <div class="section-title">Personal Details / व्यक्तिगत विवरण</div>
+
+            <div class="form-group">
+                <label for="full_name" class="required">Full Name / पूरा नाम</label>
+                <input id="full_name" name="full_name" type="text" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dob" class="required">Date of Birth / जन्म तिथि</label>
+                <input id="dob" name="dob" type="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gender" class="required">Gender / लिंग</label>
+                <select id="gender" name="gender" required>
+                    <option value="">-- Select --</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="category" class="required">Category / वर्ग</label>
+                <select id="category" name="category" required>
+                    <option value="">-- Select --</option>
+                    <option value="General">General</option>
+                    <option value="OBC">OBC</option>
+                    <option value="SC">SC</option>
+                    <option value="ST">ST</option>
+                    <option value="EWS">EWS</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="religion">Religion / धर्म</label>
+                <select id="religion" name="religion">
+                    <option value="">-- Select --</option>
+                    <option value="Hindu">Hindu</option>
+                    <option value="Muslim">Muslim</option>
+                    <option value="Christian">Christian</option>
+                    <option value="Sikh">Sikh</option>
+                    <option value="Buddhist">Buddhist</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Family Details / पारिवारिक विवरण</div>
+
+            <div class="form-group">
+                <label for="father_name" class="required">Father's Name / पिता का नाम</label>
+                <input id="father_name" name="father_name" type="text" placeholder="Enter father's name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="mother_name">Mother's Name / माता का नाम</label>
+                <input id="mother_name" name="mother_name" type="text" placeholder="Enter mother's name">
+            </div>
+
+            <div class="form-group">
+                <label for="annual_income" class="required">Annual Family Income / वार्षिक आय (₹)</label>
+                <input id="annual_income" name="annual_income" type="number" placeholder="e.g. 250000" required>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Contact Details / संपर्क विवरण</div>
+
+            <div class="form-group">
+                <label for="phone" class="required">Mobile Number / मोबाइल नंबर</label>
+                <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="required">Email ID / ईमेल</label>
+                <input id="email" name="email" type="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="state" class="required">State / राज्य</label>
+                <select id="state" name="state" required>
+                    <option value="">-- Select --</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Bihar">Bihar</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Delhi">Delhi</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="district">District / जिला</label>
+                <input id="district" name="district" type="text" placeholder="Enter district name">
+            </div>
+
+            <div class="form-group">
+                <label for="pincode">PIN Code / पिन कोड</label>
+                <input id="pincode" name="pincode" type="text" placeholder="6-digit PIN code" maxlength="6">
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Education Details / शैक्षिक विवरण</div>
+
+            <div class="form-group">
+                <label for="institution_name">Institution Name / संस्था का नाम</label>
+                <input id="institution_name" name="institution_name" type="text" placeholder="Enter school/college name">
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course / पाठ्यक्रम</label>
+                <input id="course" name="course" type="text" placeholder="e.g. B.Tech Computer Science">
+            </div>
+
+            <div class="form-group">
+                <label for="percentage">Percentage / प्रतिशत</label>
+                <input id="percentage" name="percentage" type="number" step="0.1" placeholder="e.g. 82.5">
+            </div>
+        </div>
+
+        <button type="submit" style="width: 100%; padding: 14px; background: #1565c0; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold;">
+            Submit Application
+        </button>
+    </form>
+</body>
+</html>

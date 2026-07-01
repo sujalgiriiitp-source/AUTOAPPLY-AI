@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoApply AI</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 360px; min-height: 420px;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #080F1A; color: #fff;
+    }
+    .header {
+      display: flex; align-items: center; gap: 8px;
+      padding: 16px; border-bottom: 1px solid #1A3A5C;
+    }
+    .header h1 { font-size: 16px; font-weight: 800; }
+    .header .tag {
+      background: linear-gradient(135deg, #00C2FF, #00E5A0);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .content { padding: 16px; }
+    .status-card {
+      padding: 16px; border-radius: 12px;
+      background: #0F2236; border: 1px solid #1A3A5C;
+      margin-bottom: 12px;
+    }
+    .status-card h3 { font-size: 14px; margin-bottom: 4px; }
+    .status-card p { font-size: 12px; color: #7A9BB5; }
+    .btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      font-family: inherit; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #00C2FF, #00E5A0);
+      color: #080F1A;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,194,255,0.3); }
+    .btn-primary:disabled { background: #1A3A5C; color: #44546A; cursor: not-allowed; transform: none; }
+    .btn-secondary {
+      background: transparent; color: #7A9BB5;
+      border: 1px solid #1A3A5C; margin-top: 8px;
+    }
+    .field-count {
+      display: flex; justify-content: space-between;
+      padding: 10px 0; border-bottom: 1px solid #1A3A5C;
+      font-size: 13px;
+    }
+    .field-count .value { color: #00E5A0; font-weight: 700; }
+    .progress {
+      height: 6px; background: #0A1628; border-radius: 100px;
+      overflow: hidden; margin: 12px 0;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 100px;
+      background: linear-gradient(90deg, #00C2FF, #00E5A0);
+      transition: width 0.5s ease;
+    }
+    .login-prompt {
+      text-align: center; padding: 40px 20px;
+    }
+    .login-prompt p { color: #7A9BB5; font-size: 13px; margin: 8px 0 16px; }
+    .footer {
+      text-align: center; padding: 12px;
+      font-size: 10px; color: #44546A;
+      border-top: 1px solid #1A3A5C;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span style="font-size: 20px">🤖</span>
+    <h1><span class="tag">AutoApply AI</span></h1>
+  </div>
+
+  <div class="content" id="main-content">
+    <div class="status-card">
+      <h3>📋 Current Page</h3>
+      <p id="current-url">Detecting form fields...</p>
+    </div>
+
+    <div id="field-info" style="display:none">
+      <div class="field-count">
+        <span>Fields Detected</span>
+        <span class="value" id="field-count">0</span>
+      </div>
+      <div class="field-count">
+        <span>Fillable from Profile</span>
+        <span class="value" id="fillable-count">0</span>
+      </div>
+      <div class="progress">
+        <div class="progress-fill" id="progress-bar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="fill-btn" disabled>
+      🤖 Fill This Form
+    </button>
+    <button class="btn btn-secondary" id="open-app-btn">
+      🌐 Open AutoApply AI
+    </button>
+  </div>
+
+  <div class="footer">
+    AutoApply AI v1.0 | Team HackShield
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
